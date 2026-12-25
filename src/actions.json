@@ -1,0 +1,10 @@
+{
+  "cphRun": "cph.runTestCases",
+  "cphCompile": "cph.compileWithoutRunning",
+  "cphFocus": "cph.judgeView.focus",
+  "cphSubmit": "cph.submitToCodeForces",
+  "run": "code-runner.run",
+  "stopRun": "code-runner.stop",
+  "runCustom": "code-runner.runCustomCommand",
+  "runLanguage": "code-runner.runByLanguage"
+}

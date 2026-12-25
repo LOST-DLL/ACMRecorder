@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+dist/
+*.vsix
+*.jsonl
+!examples/*.jsonl
+*.log
+exports/
+*.jsonl.gz

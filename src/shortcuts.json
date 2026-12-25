@@ -1,0 +1,8 @@
+{
+  "save": "workbench.action.files.save",
+  "suggest": "editor.action.triggerSuggest",
+  "comment": "editor.action.commentLine",
+  "format": "editor.action.formatDocument",
+  "definition": "editor.action.revealDefinition",
+  "rename": "editor.action.rename"
+}

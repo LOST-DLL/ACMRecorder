@@ -1,0 +1,15 @@
+**/*
+!dist/extension.js
+!dist/launcher.js
+!dist/take.js
+!tools/take.cjs
+!dist/practice.js
+!dist/NOTICE.txt
+!media/style.css
+!README.md
+!package.json
+!tools/verify.cjs
+!examples/keybindings.json
+!examples/native.jsonl
+!examples/native-suggest.jsonl
+!examples/practice.jsonl

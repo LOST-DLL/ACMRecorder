@@ -1,0 +1,37 @@
+[
+  {
+    "command": "acmRecorder.key.cphRun",
+    "key": "ctrl+alt+b",
+    "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.cphFocus",
+    "key": "ctrl+alt+d",
+    "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.cphSubmit",
+    "key": "ctrl+alt+s",
+    "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.run",
+    "key": "ctrl+alt+n",
+    "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.stopRun",
+    "key": "ctrl+alt+m",
+    "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.runCustom",
+    "key": "ctrl+alt+k",
+    "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+  },
+  {
+    "command": "acmRecorder.key.runLanguage",
+    "key": "ctrl+alt+j",
+    "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+  }
+]

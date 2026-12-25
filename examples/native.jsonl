@@ -1,0 +1,37 @@
+{"seq":0,"tMs":0,"type":"session.start","data":{"language":"cpp","extensions":{"DivyanshuAgrawal.competitive-programming-helper":"2026.9.1789578855","formulahendry.code-runner":"0.12.2"},"eol":"CRLF","shortcuts":true,"ranges":[{"anchor":12,"head":12}],"schema":1,"id":"31bb8465-1a24-4144-bec9-cadeec1338b0","mode":"native","startedAt":"2026-12-22T05:44:30.538Z","text":"int main(){}"}}
+{"seq":1,"tMs":153.759,"type":"edit","data":{"changes":[{"from":12,"to":12,"text":" "}],"version":2,"origin":"unknown"}}
+{"seq":2,"tMs":154.316,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":3,"tMs":155.32,"type":"selection","data":{"ranges":[{"anchor":13,"head":13}],"origin":"Keyboard"}}
+{"seq":4,"tMs":170.058,"type":"edit","data":{"changes":[{"from":13,"to":13,"text":"/"}],"version":3,"origin":"unknown"}}
+{"seq":5,"tMs":170.365,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":6,"tMs":170.646,"type":"selection","data":{"ranges":[{"anchor":14,"head":14}],"origin":"Keyboard"}}
+{"seq":7,"tMs":179.134,"type":"edit","data":{"changes":[{"from":14,"to":14,"text":"/"}],"version":4,"origin":"unknown"}}
+{"seq":8,"tMs":179.49,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":9,"tMs":179.755,"type":"selection","data":{"ranges":[{"anchor":15,"head":15}],"origin":"Keyboard"}}
+{"seq":10,"tMs":182.497,"type":"edit","data":{"changes":[{"from":15,"to":15,"text":" "}],"version":5,"origin":"unknown"}}
+{"seq":11,"tMs":182.741,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":12,"tMs":183.007,"type":"selection","data":{"ranges":[{"anchor":16,"head":16}],"origin":"Keyboard"}}
+{"seq":13,"tMs":189.565,"type":"edit","data":{"changes":[{"from":16,"to":16,"text":"t"}],"version":6,"origin":"unknown"}}
+{"seq":14,"tMs":189.903,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":15,"tMs":190.188,"type":"selection","data":{"ranges":[{"anchor":17,"head":17}],"origin":"Keyboard"}}
+{"seq":16,"tMs":193.044,"type":"edit","data":{"changes":[{"from":17,"to":17,"text":"e"}],"version":7,"origin":"unknown"}}
+{"seq":17,"tMs":193.33,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":18,"tMs":193.543,"type":"selection","data":{"ranges":[{"anchor":18,"head":18}],"origin":"Keyboard"}}
+{"seq":19,"tMs":196.178,"type":"edit","data":{"changes":[{"from":18,"to":18,"text":"s"}],"version":8,"origin":"unknown"}}
+{"seq":20,"tMs":196.428,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":21,"tMs":196.72,"type":"selection","data":{"ranges":[{"anchor":19,"head":19}],"origin":"Keyboard"}}
+{"seq":22,"tMs":198.787,"type":"edit","data":{"changes":[{"from":19,"to":19,"text":"t"}],"version":9,"origin":"unknown"}}
+{"seq":23,"tMs":199.001,"type":"viewport","data":{"lines":[[0,0]]}}
+{"seq":24,"tMs":199.343,"type":"selection","data":{"ranges":[{"anchor":20,"head":20}],"origin":"Keyboard"}}
+{"seq":25,"tMs":209.087,"type":"shortcut","data":{"binding":"ctrl+s","command":"workbench.action.files.save"}}
+{"seq":26,"tMs":241.447,"type":"document.save","data":{}}
+{"seq":27,"tMs":577.112,"type":"shortcut","data":{"binding":"ctrl+alt+b","command":"cph.runTestCases","extension":"DivyanshuAgrawal.competitive-programming-helper"}}
+{"seq":28,"tMs":577.242,"type":"extension.invoke","data":{"invocationId":1,"extension":"DivyanshuAgrawal.competitive-programming-helper","command":"cph.runTestCases","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}]}}
+{"seq":29,"tMs":605.567,"type":"extension.return","data":{"invocationId":1,"extension":"DivyanshuAgrawal.competitive-programming-helper","command":"cph.runTestCases","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}],"ok":true}}
+{"seq":30,"tMs":1138.057,"type":"shortcut","data":{"binding":"ctrl+alt+n","command":"code-runner.run","extension":"formulahendry.code-runner"}}
+{"seq":31,"tMs":1138.223,"type":"extension.invoke","data":{"invocationId":2,"extension":"formulahendry.code-runner","command":"code-runner.run","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}]}}
+{"seq":32,"tMs":1158.849,"type":"extension.return","data":{"invocationId":2,"extension":"formulahendry.code-runner","command":"code-runner.run","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}],"ok":true}}
+{"seq":33,"tMs":1710.587,"type":"shortcut","data":{"binding":"ctrl+alt+m","command":"code-runner.stop","extension":"formulahendry.code-runner"}}
+{"seq":34,"tMs":1710.805,"type":"extension.invoke","data":{"invocationId":3,"extension":"formulahendry.code-runner","command":"code-runner.stop","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}]}}
+{"seq":35,"tMs":1712.5,"type":"extension.return","data":{"invocationId":3,"extension":"formulahendry.code-runner","command":"code-runner.stop","origin":"keybinding","version":9,"ranges":[{"anchor":20,"head":20}],"ok":true}}
+{"seq":36,"tMs":2321.743,"type":"session.end","data":{"reason":"stop","verified":true,"length":20,"sha256":"7256567fb6c5d458814b3f8d203160dc082782348a1198a7f0ad93eb9ed64465"}}

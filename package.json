@@ -1,0 +1,326 @@
+{
+  "name": "acm-recorder",
+  "displayName": "ACM Recorder",
+  "description": "为算法竞赛模拟器采集可回放的代码、补全、按键和终端事件。",
+  "version": "0.4.1",
+  "publisher": "acm-local",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "受限模式下只提供状态诊断与工作区信任入口，不能录制、启动窗口、执行命令或操作终端。"
+    }
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "acmRecorder.diagnose",
+        "title": "检查补全录制环境",
+        "category": "ACM Recorder"
+      },
+      {
+        "command": "acmRecorder.lab",
+        "title": "打开原生补全录制窗口（实验）",
+        "category": "ACM Recorder",
+        "enablement": "isWindows && !acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.practice",
+        "title": "打开专用练习页",
+        "category": "ACM Recorder"
+      },
+      {
+        "command": "acmRecorder.native",
+        "title": "录制当前文件",
+        "category": "ACM Recorder",
+        "enablement": "!acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.terminal",
+        "title": "开启专用录制终端",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.invoke",
+        "title": "调用并记录扩展命令",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.scene",
+        "title": "标记当前场景",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.stop",
+        "title": "停止录制",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.export",
+        "title": "导出录制文件",
+        "category": "ACM Recorder"
+      },
+      {
+        "command": "acmRecorder.folder",
+        "title": "打开录制目录",
+        "category": "ACM Recorder"
+      },
+      {
+        "command": "acmRecorder.bindRunner",
+        "title": "绑定 Code Runner 终端",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.recording"
+      },
+      {
+        "command": "acmRecorder.action.cphRun",
+        "title": "CPH · 运行测试用例",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.cph"
+      },
+      {
+        "command": "acmRecorder.action.cphCompile",
+        "title": "CPH · 仅编译",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.cph"
+      },
+      {
+        "command": "acmRecorder.action.cphFocus",
+        "title": "CPH · 打开评测器",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.cph"
+      },
+      {
+        "command": "acmRecorder.action.cphSubmit",
+        "title": "CPH · 提交到 Codeforces（需确认）",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.cph"
+      },
+      {
+        "command": "acmRecorder.action.run",
+        "title": "Code Runner · 运行",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.runner"
+      },
+      {
+        "command": "acmRecorder.action.stopRun",
+        "title": "Code Runner · 停止",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.runner"
+      },
+      {
+        "command": "acmRecorder.action.runCustom",
+        "title": "Code Runner · 自定义命令",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.runner"
+      },
+      {
+        "command": "acmRecorder.action.runLanguage",
+        "title": "Code Runner · 选择语言运行",
+        "category": "ACM Recorder",
+        "enablement": "acmRecorder.activeFile && acmRecorder.runner"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "acmRecorder.key.save",
+        "key": "ctrl+s",
+        "mac": "cmd+s",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.suggest",
+        "key": "ctrl+space",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.comment",
+        "key": "ctrl+/",
+        "mac": "cmd+/",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.format",
+        "key": "shift+alt+f",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.definition",
+        "key": "f12",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.rename",
+        "key": "f2",
+        "when": "acmRecorder.shortcuts && editorTextFocus && !suggestWidgetVisible && !inSnippetMode && !editorReadonly"
+      },
+      {
+        "command": "acmRecorder.key.cphRun",
+        "key": "ctrl+alt+b",
+        "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.cphFocus",
+        "key": "ctrl+alt+d",
+        "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.cphSubmit",
+        "key": "ctrl+alt+s",
+        "when": "acmRecorder.activeFile && acmRecorder.cph && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.run",
+        "key": "ctrl+alt+n",
+        "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.stopRun",
+        "key": "ctrl+alt+m",
+        "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.runCustom",
+        "key": "ctrl+alt+k",
+        "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+      },
+      {
+        "command": "acmRecorder.key.runLanguage",
+        "key": "ctrl+alt+j",
+        "when": "acmRecorder.activeFile && acmRecorder.runner && acmRecorder.shortcuts && editorTextFocus"
+      }
+    ],
+    "submenus": [
+      {
+        "id": "acmRecorder.tools",
+        "label": "ACM 录制 · CPH / Code Runner",
+        "icon": "$(play-circle)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "submenu": "acmRecorder.tools",
+          "when": "acmRecorder.activeFile",
+          "group": "navigation@0"
+        }
+      ],
+      "acmRecorder.tools": [
+        {
+          "command": "acmRecorder.action.cphRun",
+          "group": "cph@1"
+        },
+        {
+          "command": "acmRecorder.action.cphCompile",
+          "group": "cph@2"
+        },
+        {
+          "command": "acmRecorder.action.cphFocus",
+          "group": "cph@3"
+        },
+        {
+          "command": "acmRecorder.action.cphSubmit",
+          "group": "cph@4"
+        },
+        {
+          "command": "acmRecorder.action.run",
+          "group": "runner@5"
+        },
+        {
+          "command": "acmRecorder.action.stopRun",
+          "group": "runner@6"
+        },
+        {
+          "command": "acmRecorder.action.runCustom",
+          "group": "runner@7"
+        },
+        {
+          "command": "acmRecorder.action.runLanguage",
+          "group": "runner@8"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "acmRecorder.action.cphRun",
+          "when": "acmRecorder.activeFile && acmRecorder.cph"
+        },
+        {
+          "command": "acmRecorder.action.cphCompile",
+          "when": "acmRecorder.activeFile && acmRecorder.cph"
+        },
+        {
+          "command": "acmRecorder.action.cphFocus",
+          "when": "acmRecorder.activeFile && acmRecorder.cph"
+        },
+        {
+          "command": "acmRecorder.action.cphSubmit",
+          "when": "acmRecorder.activeFile && acmRecorder.cph"
+        },
+        {
+          "command": "acmRecorder.action.run",
+          "when": "acmRecorder.activeFile && acmRecorder.runner"
+        },
+        {
+          "command": "acmRecorder.action.stopRun",
+          "when": "acmRecorder.activeFile && acmRecorder.runner"
+        },
+        {
+          "command": "acmRecorder.action.runCustom",
+          "when": "acmRecorder.activeFile && acmRecorder.runner"
+        },
+        {
+          "command": "acmRecorder.action.runLanguage",
+          "when": "acmRecorder.activeFile && acmRecorder.runner"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license",
+    "test": "npm run build && node --test tests/recorder.test.cjs tests/take.test.cjs",
+    "take": "node tools/take.cjs",
+    "test:ui": "node tests/browser.cjs",
+    "test:vscode": "node tests/vscode.cjs",
+    "test:suggest": "node tests/probe.cjs",
+    "verify": "node tools/verify.cjs"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-go": "^6.0.1",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "1.2.5",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.96.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "jsonc-parser": "^3.3.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
